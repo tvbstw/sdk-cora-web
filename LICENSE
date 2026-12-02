@@ -1,0 +1,14 @@
+Copyright (c) TVBS. All rights reserved.
+
+This repository contains prebuilt binaries and documentation of the CORA SDK. It does not contain
+source code.
+
+You may download the binaries and integrate them, unmodified, into applications and websites that
+connect to the CORA platform under an agreement with TVBS. You may not redistribute the binaries on
+their own, modify them, or decompile, disassemble or otherwise reverse engineer them, except to the
+extent applicable law expressly permits it.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL TVBS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OF IT.
