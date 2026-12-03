@@ -455,6 +455,8 @@ CORA.getVariantAsync('exp_1a2b3c4d5e6f', { timeoutMs: 1500 }).then(function (var
 
 當使用者從一個品牌站點擊連結到**不同 registrable domain** 的另一個品牌站，SDK 自動在連結上附加 `_cora_link` query parameter，讓目標域可以延續同一個 `cora_id`。
 
+> **身分怎麼保存**：後端以 HttpOnly cookie `cora_id` 保存身分，但非 `tvbs.com.tw` 網域的網站直接呼叫 CORA API 時瀏覽器會拒收這個 cookie。SDK 因此另存一份第一方 cookie `_cora_cid` 在網站自己的網域（`cookie_domains` 涵蓋目前主機時以該網域為 `Domain`，否則 host-only），下次載入時以 `X-Cora-Client-Id` 帶回，網站不需要設定 CNAME 或同網域 API。
+
 > **跨子域 vs 跨主網域**：同 registrable domain 下的子域（例如 `news.tvbs.com.tw` ↔ `supertaste.tvbs.com.tw`），cookie 透過 `Domain=.tvbs.com.tw` 自動共享，**不需要 `_cora_link` 也能延續身份**。`_cora_link` 真正的價值是**跨 registrable domain**（例如 `tvbs.com.tw` ↔ `tvbs.com`，cookie domain 跨不過去）。
 
 ### 5.1 預設行為
@@ -514,7 +516,7 @@ CORA.init({
 });
 ```
 
-> **注意 1**：若目標域瀏覽器已有不同的 `cora_id` cookie，SDK 不會帶 `X-Cora-Link`（Step 1 會跳過採用），以保護使用者身份的連續性。
+> **注意 1**：若目標域瀏覽器已有 `cora_id` cookie 或 `_cora_cid` cookie（不論是否與連結相同），SDK 不會帶 `X-Cora-Link`（Step 1 會跳過採用），以保護使用者身份的連續性。
 >
 > **注意 2**：`X-Cora-Link` header 由 SDK 自動處理 — 整合方不需要手動設定或讀取。觀察 reconcile 是否成功可從 `result.source === 'linked'` 判斷，或在 DevTools Network 看 `/identity` request header。
 
