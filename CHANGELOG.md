@@ -6,9 +6,13 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `POST /t/s` 新增四個未曝光原因：`unsupported_template`（這版 SDK 不支援該模組 / 樣板）、`render_failed`（渲染元件包下載失敗或畫面產生失敗；原本報 `display_rule_not_met`）、`already_on_page`（頁面上已有同一活動）、`selector_wait_abandoned`（內嵌活動等待插入點時離開頁面；切到背景不算）。這些情況原本不回報，報表全部落入「尚未完成判定」（SPEC-010 v1.0.82 §12.2）
+- **行為變更**：`display_rule_not_met` 拆成細項（SPEC-010 v1.0.83 §12.2）：顯示時機沒到依類型報 `scroll_not_reached` / `time_not_reached` / `exit_intent_not_fired`；渲染元件包或素材還在載入時離開報 `load_abandoned`；同位置被更高優先序取代報 `priority_lost`、同優先序輪替沒抽中報 `rotation_lost`。`display_rule_not_met` 只剩未知顯示時機類型與「頻率上限暫擋後位置被較低優先序佔走」兩種情況
+
 ### Fixed
 - Email 收集的訂閱（`POST /api/v1/identity/opt-in`）改帶 `X-Cora-Site` 與 init 設定的 `writeKey`，讓後端能判定同意屬於哪個品牌的企業；同集團有多個企業時，未帶品牌的訂閱會被拒絕（SPEC-003 §8.1）。未設定 `writeKey` 時只帶 `X-Cora-Site`，後端改以網頁來源網域判定
-- 內嵌活動還在等待插入位置（最多 10 秒）時訪客就離開本頁，不再回報 `selector_not_found`：這次結果尚未判定，報表改列為「顯示時機未達成」的「尚未完成判定」（SPEC-010 §12.2）；等滿 10 秒仍找不到才回報
+- 內嵌活動還在等待插入位置（最多 10 秒）時訪客就離開本頁，不再回報 `selector_not_found`，改報 `selector_wait_abandoned`（見上方 Added）；等滿 10 秒仍找不到才回報 `selector_not_found`
 - 舊版 `url_pattern` glob 比對改為線性掃描，多個 `*` 夾重複字元時不再發生災難性回溯而卡住訪客主執行緒；比對語意不變
 
 ### Changed
